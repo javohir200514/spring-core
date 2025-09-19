@@ -5,6 +5,7 @@ import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.util.ScannerUtil;
 
 public class AdminController {
+    
 
     private BookController bookController;
     private CategoryController categoryController;
