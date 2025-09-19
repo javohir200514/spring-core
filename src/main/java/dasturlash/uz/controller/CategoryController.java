@@ -6,6 +6,7 @@ import dasturlash.uz.service.CategoryService;
 import dasturlash.uz.util.ScannerUtil;
 
 public class CategoryController {
+    //d
     private CategoryService categoryService;
 
     public void start() {
