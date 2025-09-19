@@ -2,11 +2,16 @@ package dasturlash.uz.controller;
 
 import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.dto.Book;
+import dasturlash.uz.service.BookService;
+import dasturlash.uz.service.StudentBookService;
 import dasturlash.uz.util.ScannerUtil;
 
 import java.time.LocalDate;
 
 public class BookController {
+    private StudentBookService studentBookService;
+    private BookService bookService;
+
 
     public void start() {
         boolean loop = true;
@@ -27,13 +32,13 @@ public class BookController {
                     delete();
                     break;
                 case 5:
-                    ComponentContainer.studentBookService.booksOnHand();
+                    studentBookService.booksOnHand();
                     break;
                 case 6:
                     bookHistory();
                     break;
                 case 7:
-                    ComponentContainer.studentBookService.bestBooks();
+                    studentBookService.bestBooks();
                     break;
                 case 0:
                     loop = false;
@@ -81,29 +86,37 @@ public class BookController {
         book.setPublishDate(LocalDate.parse(publishDate));
         book.setAvailableDay(availableDay);
 
-        ComponentContainer.bookService.add(book);
+        bookService.add(book);
     }
 
     public void list() {
         System.out.println("--- Book list ---");
-        ComponentContainer.bookService.all();
+        bookService.all();
     }
 
     public void search() {
         System.out.print("Enter query:");
         String query = ComponentContainer.scannerText.next();
-        ComponentContainer.bookService.search(query);
+        bookService.search(query);
     }
 
     public void delete() {
         System.out.print("Enter id:");
         Integer bookId = ComponentContainer.scannerNumber.nextInt();
-        ComponentContainer.bookService.delete(bookId);
+        bookService.delete(bookId);
     }
 
     private void bookHistory() {
         System.out.print("Enter book Id:");
         Integer bookId = ComponentContainer.scannerNumber.nextInt();
-        ComponentContainer.studentBookService.bookHistory(bookId);
+        studentBookService.bookHistory(bookId);
+    }
+
+    public void setStudentBookService(StudentBookService studentBookService) {
+        this.studentBookService = studentBookService;
+    }
+
+    public void setBookService(BookService bookService) {
+        this.bookService = bookService;
     }
 }

@@ -6,6 +6,9 @@ import dasturlash.uz.util.ScannerUtil;
 import java.util.Scanner;
 
 public class StaffController {
+    private BookController bookController;
+    private StudentProfileController studentProfileController;
+
     public void start() {
         boolean loop = true;
         while (loop) {
@@ -13,10 +16,10 @@ public class StaffController {
             int action = ScannerUtil.getAction();
             switch (action) {
                 case 1:
-                    ComponentContainer.bookController.start();
+                    bookController.start();
                     break;
                 case 2:
-                    ComponentContainer.studentProfileController.start();
+                    studentProfileController.start();
                     break;
                 case 0:
                     loop = false;
@@ -37,4 +40,11 @@ public class StaffController {
         System.out.println("0. Exit");
     }
 
+    public void setBookController(BookController bookController) {
+        this.bookController = bookController;
+    }
+
+    public void setStudentProfileController(StudentProfileController studentProfileController) {
+        this.studentProfileController = studentProfileController;
+    }
 }

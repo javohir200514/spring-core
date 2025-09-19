@@ -1,0 +1,74 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+
+
+    <bean
+            name="mainController"  class="dasturlash.uz.controller.MainController">
+        <property name="initService" ref="initService"/>
+        <property name="bookService" ref="bookService"/>
+        <property name="categoryService" ref="categoryService"/>
+    </bean>
+
+
+    <bean
+            name="adminController"  class="dasturlash.uz.controller.AdminController">
+        <property name="bookController" ref="bookController"/>
+        <property name="categoryController" ref="categoryController"/>
+        <property name="studentProfileController" ref="studentProfileController"/>
+        <property name="profileController" ref="profileController"/>
+    </bean>
+
+    <bean
+            name="bookController"  class="dasturlash.uz.controller.BookController">
+        <property name="studentBookService" ref="studentBookService"/>
+        <property name="bookService" ref="bookService"/>
+    </bean>
+
+    <bean
+            name="categoryController"  class="dasturlash.uz.controller.CategoryController">
+        <property name="categoryService" ref="categoryService"/>
+    </bean>
+
+    <bean
+            name="profileController"  class="dasturlash.uz.controller.ProfileController">
+        <property name="profileService" ref="profileService"/>
+    </bean>
+
+    <bean
+            name="staffController"  class="dasturlash.uz.controller.StaffController">
+        <property name="bookController" ref="bookController"/>
+        <property name="studentProfileController" ref="studentProfileController"/>
+    </bean>
+
+    <bean
+            name="studentController"  class="dasturlash.uz.controller.StudentController">
+        <property name="studentBookService" ref="studentBookService"/>
+        <property name="bookService" ref="bookService"/>
+    </bean>
+
+    <bean
+            name="studentProfileController"  class="dasturlash.uz.controller.StudentProfileController">
+        <property name="profileService" ref="profileService"/>
+    </bean>
+
+
+
+
+    <bean name="initService" class="dasturlash.uz.service.InitService"/>
+    <bean name="bookService" class="dasturlash.uz.service.BookService"/>
+    <bean name="categoryService" class="dasturlash.uz.service.CategoryService"/>
+    <bean name="authService" class="dasturlash.uz.service.AuthService"/>
+    <bean name="studentBookService" class="dasturlash.uz.service.StudentBookService"/>
+    <bean name="profileService" class="dasturlash.uz.service.ProfileService"/>
+
+
+
+
+
+
+
+</beans>

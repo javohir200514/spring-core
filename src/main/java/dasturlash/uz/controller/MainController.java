@@ -2,17 +2,31 @@ package dasturlash.uz.controller;
 
 import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.dto.Profile;
+import dasturlash.uz.service.AuthService;
+import dasturlash.uz.service.BookService;
+import dasturlash.uz.service.CategoryService;
 import dasturlash.uz.service.InitService;
 import dasturlash.uz.util.ScannerUtil;
 
 public class MainController {
-    // lesson finished
+
+    private BookService bookService;
+    private InitService initService;
+    private AuthService authService;
+
+    private CategoryService categoryService;
+
+
+
+
     public void start() {
-        InitService initService = new InitService();
+
 
         initService.initCreateFile();
         initService.initAdmin();
         initService.initTestStudent();
+
+
 
         boolean loop = true;
         while (loop) {
@@ -20,7 +34,7 @@ public class MainController {
             int action = ScannerUtil.getAction();
             switch (action) {
                 case 1:
-                    ComponentContainer.bookService.all();
+                    bookService.all();
                     break;
                 case 2:
                     search();
@@ -89,21 +103,36 @@ public class MainController {
         profile.setLogin(login.trim()); // valish
         profile.setPassword(password.trim()); // 222
 
-        ComponentContainer.authService.registration(profile);
+        authService.registration(profile);
     }
 
     public void search() {
         System.out.print("Enter query:");
         String query = ComponentContainer.scannerText.next();
-        ComponentContainer.bookService.search(query);
+        bookService.search(query);
     }
 
     public void byCategory() {
-        ComponentContainer.categoryService.list();
+        categoryService.list();
         System.out.print("Enter category id:");
         Integer categoryId = ComponentContainer.scannerNumber.nextInt();
-        ComponentContainer.bookService.byCategoryId(categoryId);
+        bookService.byCategoryId(categoryId);
     }
 
+    public void setInitService(InitService initService) {
 
+        this.initService = initService;
+    }
+
+    public void setBookService(BookService bookService) {
+        this.bookService = bookService;
+    }
+
+    public void setAuthService(AuthService authService) {
+        this.authService = authService;
+    }
+
+    public void setCategoryService(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
 }

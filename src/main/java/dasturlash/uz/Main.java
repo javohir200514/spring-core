@@ -9,11 +9,16 @@ import java.security.NoSuchAlgorithmException;
 
 public class Main {
     public static void main(String[] args) {
+
         // login: adminjon
         // pswd:  12345
-        MainController mainController = new MainController();
+        ApplicationContext context = new ClassPathXmlApplicationContext("spring-config.xml");
+        MainController mainController = (MainController) context.getBean("mainController");
         mainController.start();
-        
+
+
+
+
     }
 
 }

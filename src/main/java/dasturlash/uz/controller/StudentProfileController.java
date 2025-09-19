@@ -3,9 +3,13 @@ package dasturlash.uz.controller;
 import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.enums.ProfileRole;
 import dasturlash.uz.enums.ProfileStatus;
+import dasturlash.uz.service.ProfileService;
 import dasturlash.uz.util.ScannerUtil;
 
 public class StudentProfileController {
+    private ProfileService profileService;
+
+
     public void start() {
         boolean loop = true;
         while (loop) {
@@ -13,7 +17,7 @@ public class StudentProfileController {
             int action = ScannerUtil.getAction();
             switch (action) {
                 case 1:
-                    ComponentContainer.profileService.studentList();
+                    profileService.studentList();
                     break;
                 case 2:
                     search();
@@ -47,19 +51,22 @@ public class StudentProfileController {
     public void search() {
         System.out.print("Enter query: ");
         String query = ComponentContainer.scannerText.next();
-        ComponentContainer.profileService.search(query, ProfileRole.STUDENT);
+        profileService.search(query, ProfileRole.STUDENT);
     }
 
     public void blockStudent() {
         System.out.print("Enter id: ");
         Integer id = ComponentContainer.scannerNumber.nextInt();
-        ComponentContainer.profileService.changeStudentStatus(id, ProfileStatus.BLOCK);
+        profileService.changeStudentStatus(id, ProfileStatus.BLOCK);
     }
 
     public void activeStudent() {
         System.out.print("Enter id: ");
         Integer id = ComponentContainer.scannerNumber.nextInt();
-        ComponentContainer.profileService.changeStudentStatus(id, ProfileStatus.ACTIVE);
+        profileService.changeStudentStatus(id, ProfileStatus.ACTIVE);
     }
 
+    public void setProfileService(ProfileService profileService) {
+        this.profileService = profileService;
+    }
 }

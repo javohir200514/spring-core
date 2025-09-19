@@ -2,9 +2,11 @@ package dasturlash.uz.controller;
 
 import dasturlash.uz.container.ComponentContainer;
 import dasturlash.uz.dto.Category;
+import dasturlash.uz.service.CategoryService;
 import dasturlash.uz.util.ScannerUtil;
 
 public class CategoryController {
+    private CategoryService categoryService;
 
     public void start() {
         boolean loop = true;
@@ -13,7 +15,7 @@ public class CategoryController {
             int action = ScannerUtil.getAction();
             switch (action) {
                 case 1:
-                    ComponentContainer.categoryService.list();
+                    categoryService.list();
                     break;
                 case 2:
                     deleteCategory();
@@ -47,13 +49,17 @@ public class CategoryController {
         Category category = new Category();
         category.setName(name);
 
-        ComponentContainer.categoryService.create(category);
+        categoryService.create(category);
     }
 
     public void deleteCategory() {
         System.out.print("Enter id: ");
         Integer id = ComponentContainer.scannerNumber.nextInt();
 
-        ComponentContainer.categoryService.delete(id);
+        categoryService.delete(id);
+    }
+
+    public void setCategoryService(CategoryService categoryService) {
+        this.categoryService = categoryService;
     }
 }
